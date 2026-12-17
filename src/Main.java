@@ -8,40 +8,33 @@ public class Main {
         double percentage = sc.nextDouble();
         int backlogs = sc.nextInt();
         int graduationYear = sc.nextInt();
+        int skillCount = sc.nextInt();
+        String skills[] = new String[skillCount];
+        for (int i = 0; i < skillCount; i++) {
+            skills[i] = sc.next();
+        }
 
-        Candidate candidate = new Candidate(name, percentage, backlogs, graduationYear);
+        Candidate candidate = new Candidate(name, percentage, backlogs, graduationYear, skills);
+        String[] requiredSkills = {
+                "Java",
+                "SQL"
+        };
+        Job job = new Job("Infosys", "Java Developer", 65.0, 0, 2026, requiredSkills);
 
-        Job job = new Job("Infosys", "Java Developer", 65.0, 0, 2026);
-
-        boolean percentagePass = candidate.getPercentage() >= job.getMinimumPercentage();
-
-        boolean backlogPass = candidate.getBacklogs() <= job.getMaximumBacklogs();
-
-        boolean yearPass = candidate.getGraduationYear() == job.getRequiredGraduationYear();
-
-        boolean eligible = percentagePass && backlogPass && yearPass;
-
-        System.out.println("===================================");
+        System.out.println("------------------------------------");
         System.out.println("PLACEMENT ELIGIBILITY RESULT");
-        System.out.println("===================================");
+        System.out.println("------------------------------------");
         System.out.println();
 
         System.out.println("Candidate : " + candidate.getName());
         System.out.println("Company : " + job.getCompany());
         System.out.println("Role : " + job.getRole());
         System.out.println();
-
-        String res = "";
-        res = percentagePass ? "PASS" : "FAIL";
-        System.out.println("Percentage      : " + res);
-        res = backlogPass ? "PASS" : "FAIL";
-        System.out.println("Backlogs        : " + res);
-        res = yearPass ? "PASS" : "FAIL";
-        System.out.println("Graduation Year : " + res);
+        EligibilityChecker e = new EligibilityChecker();
+        boolean eligible = e.evaluate(candidate, job);
         System.out.println("Final Result : " + (eligible ? "ELIGIBLE" : "NOT ELIGIBLE"));
-        System.out.println("===================================");
+        System.out.println("------------------------------------");
 
         sc.close();
-
     }
 }
